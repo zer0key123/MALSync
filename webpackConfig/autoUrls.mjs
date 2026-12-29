@@ -74,16 +74,20 @@ async function anikoto() {
 
   const $ = cheerio.load(body);
 
-  const urls = $('div.endpoint-row > div.endpoint-url > a')
+  const urls = $('main a.domain')
     .map((i, el) => new URL($(el).attr('href')))
     .get();
+
+  if (!urls.length) {
+    throw new Error('No domains found');
+  }
 
   let formattedUrls = [];
   for (const url of urls) {
     formattedUrls.push('*://*.' + url.hostname + '/*');
   }
 
-  addChibiUrls('AniKoto', [...new Set(formattedUrls)]);
+  addChibiUrls('AniKoto', [...new Set(formattedUrls)], 'anikoto.ts');
 }
 
 async function mangapark() {
@@ -104,6 +108,27 @@ async function mangapark() {
     formattedUrls.push('*://' + url.hostname + '/*');
   }
   addChibiUrls('MangaPark', formattedUrls);
+}
+
+async function comix() {
+  const response = await fetch('https://comix.name');
+  const body = await response.text();
+
+  const $ = cheerio.load(body);
+
+  const urls = $('[aria-labelledby="domains-title"] a[href]')
+    .map((i, el) => new URL($(el).attr('href')))
+    .get();
+
+  if (!urls.length) {
+    throw new Error('No domains found');
+  }
+
+  let formattedUrls = [];
+  for (const url of urls) {
+    formattedUrls.push('*://' + url.hostname + '/*');
+  }
+  addChibiUrls('Comix', formattedUrls);
 }
 
 function addPageUrls(page, urls) {
@@ -270,6 +295,7 @@ async function start() {
     miruro,
     mangapark,
     anikoto,
+    comix,
   };
 
   // Lists all jobs to launch in parallel used in autoUrls.yml

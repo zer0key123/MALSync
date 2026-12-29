@@ -188,14 +188,15 @@ module.exports = {
   // Anime365
   anime365: {
     match: [
+      '*://smotret-anime.co/translations/embed/*',
       '*://smotret-anime.org/translations/embed/*',
-      '*://anime365.ru/translations/embed/*',
-      '*://anime-365.ru/translations/embed/*',
       '*://smotret-anime.online/translations/embed/*',
       '*://smotret-anime.com/translations/embed/*',
-      '*://smotret-anime.ru/translations/embed/*',
-      '*://smotretanime.ru/translations/embed/*',
       '*://smotret-anime.app/translations/embed/*',
+      '*://smotretanime.ru/translations/embed/*',
+      '*://smotret=anime.ru/translations/embed/*',
+      '*://anime365.ru/translations/embed/*',
+      '*://anime-365.ru/translations/embed/*',
     ],
   },
   // Neko-sama
@@ -236,6 +237,7 @@ module.exports = {
       '*://*.miixdrop.top/e/*',
       '*://*.mxdrop.top/e/*',
       '*://*.mxdrop.click/e/*',
+      '*://*.mxdrop.st/e/*',
       // auto-mixdrop-replace-dont-remove
     ],
   },
@@ -514,6 +516,10 @@ module.exports = {
       '*://ashleyhardat.com/e/*',
       '*://shanelocaldog.com/e/*',
       '*://shannoncoldalready.com/e/*',
+      '*://susanexpectcare.com/e/*',
+      '*://caseyseemavoid.com/e/*',
+      '*://loritrainingstate.com/e/*',
+      '*://allisonargueworker.com/e/*',
       // auto-voe-replace-dont-remove
     ],
   },
