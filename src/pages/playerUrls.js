@@ -238,6 +238,7 @@ module.exports = {
       '*://*.mxdrop.top/e/*',
       '*://*.mxdrop.click/e/*',
       '*://*.mxdrop.st/e/*',
+      '*://*.mixdroop.net/e/*',
       // auto-mixdrop-replace-dont-remove
     ],
   },
